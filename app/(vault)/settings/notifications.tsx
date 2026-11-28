@@ -104,7 +104,7 @@ export default function NotificationSettings() {
         accessibilityLabel={`${t('Preview')}: ${preview.title}. ${preview.body}`}
       >
         <View style={{ width: 36, height: 36, borderRadius: 9, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' }}>
-          <Ionicons name="shield-checkmark" size={20} color="#03140D" />
+          <Ionicons name="shield-checkmark" size={20} color={colors.onPrimary} />
         </View>
         <View style={{ flex: 1, marginStart: spacing.md }}>
           <Text style={type.h3}>{preview.title}</Text>

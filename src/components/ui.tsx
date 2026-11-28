@@ -161,7 +161,7 @@ export function Button({
   style?: StyleProp<ViewStyle>;
 }) {
   const inactive = disabled || loading;
-  const fg = variant === 'primary' ? '#03140D' : variant === 'danger' ? '#FFF' : colors.text;
+  const fg = variant === 'primary' ? colors.onPrimary : variant === 'danger' ? '#FFF' : colors.text;
   const content = (
     <View style={styles.buttonInner}>
       {loading ? (
@@ -261,7 +261,7 @@ export function Notice({
 }) {
   const palette = {
     info: { bg: 'rgba(96,165,250,0.10)', fg: colors.info, icon: 'information-circle' as IconName },
-    success: { bg: colors.primarySoft, fg: colors.primaryBright, icon: 'shield-checkmark' as IconName },
+    success: { bg: colors.successSoft, fg: colors.success, icon: 'shield-checkmark' as IconName },
     warning: { bg: colors.warningSoft, fg: colors.warning, icon: 'warning' as IconName },
     danger: { bg: colors.dangerSoft, fg: colors.danger, icon: 'alert-circle' as IconName },
   }[tone];
@@ -396,7 +396,7 @@ export const privateInputProps: Partial<TextInputProps> = {
   importantForAutofill: 'no',
   textContentType: 'none',
   contextMenuHidden: false,
-  keyboardAppearance: 'dark',
+  keyboardAppearance: 'light',
 };
 
 export function TextField({

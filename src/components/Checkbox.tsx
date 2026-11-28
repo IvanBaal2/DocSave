@@ -38,7 +38,7 @@ export function CheckRow({ checked, onChange, label }: { checked: boolean; onCha
           marginEnd: spacing.md,
         }}
       >
-        {checked ? <Ionicons name="checkmark" size={17} color="#03140D" /> : null}
+        {checked ? <Ionicons name="checkmark" size={17} color={colors.onPrimary} /> : null}
       </View>
       <Text style={[type.body, { flex: 1 }]}>{label}</Text>
     </Pressable>

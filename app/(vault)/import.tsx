@@ -350,8 +350,8 @@ function DocumentSlip({
                     accessibilityState={{ checked: on }}
                     style={[styles.kind, on && { backgroundColor: colors.primary, borderColor: colors.primary }]}
                   >
-                    <Ionicons name={c.icon as IconName} size={16} color={on ? '#03140D' : colors.textSecondary} />
-                    <Text style={[type.caption, { marginStart: 6, color: on ? '#03140D' : colors.text }]}>{t(c.name)}</Text>
+                    <Ionicons name={c.icon as IconName} size={16} color={on ? colors.onPrimary : colors.textSecondary} />
+                    <Text style={[type.caption, { marginStart: 6, color: on ? colors.onPrimary : colors.text }]}>{t(c.name)}</Text>
                   </Pressable>
                 );
               })}

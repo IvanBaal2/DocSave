@@ -44,8 +44,8 @@ module.exports = {
     version: '1.1.0',
     scheme: 'docsave',
     orientation: 'portrait',
-    userInterfaceStyle: 'dark',
-    backgroundColor: '#0C1A30',
+    userInterfaceStyle: 'light',
+    backgroundColor: '#F8FAFC',
     icon: './assets/icon.png',
     ios: {
       bundleIdentifier: BUNDLE_ID,
@@ -90,7 +90,7 @@ module.exports = {
       allowBackup: false,
       adaptiveIcon: {
         foregroundImage: './assets/adaptive-icon.png',
-        backgroundColor: '#0C1A30',
+        backgroundColor: '#F8FAFC',
       },
       permissions: [
         'android.permission.CAMERA',
@@ -109,9 +109,9 @@ module.exports = {
           image: './assets/splash-icon.png',
           imageWidth: 200,
           resizeMode: 'contain',
-          backgroundColor: '#0C1A30',
-          android: { image: './assets/splash-icon.png', imageWidth: 200, backgroundColor: '#0C1A30' },
-          ios: { image: './assets/splash-icon.png', imageWidth: 200, backgroundColor: '#0C1A30' },
+          backgroundColor: '#F8FAFC',
+          android: { image: './assets/splash-icon.png', imageWidth: 200, backgroundColor: '#F8FAFC' },
+          ios: { image: './assets/splash-icon.png', imageWidth: 200, backgroundColor: '#F8FAFC' },
         },
       ],
       // The development launcher is only included in development builds.

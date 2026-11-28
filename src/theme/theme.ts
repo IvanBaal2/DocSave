@@ -1,36 +1,43 @@
 import { Platform } from 'react-native';
 
-const DARK = {
-  bg: '#05080F',
-  bgElevated: '#0A101D',
-  surface: '#0E1626',
-  surfaceAlt: '#132036',
-  surfacePressed: '#18273F',
-  border: '#1B2944',
-  borderStrong: '#26385A',
-  text: '#EAF0FA',
-  textSecondary: '#9AA8C2',
-  textMuted: '#62708C',
-  primary: '#10B981',
-  primaryBright: '#34D399',
-  primaryDeep: '#047857',
-  primarySoft: 'rgba(16,185,129,0.12)',
-  primaryBorder: 'rgba(52,211,153,0.35)',
-  danger: '#F05252',
-  dangerSoft: 'rgba(240,82,82,0.12)',
-  warning: '#F5B544',
-  warningSoft: 'rgba(245,181,68,0.12)',
-  info: '#60A5FA',
-  overlay: 'rgba(3,6,12,0.85)',
+/**
+ * Blue and white: professional blue for actions, active states and icons;
+ * white and light grey for backgrounds and content areas.
+ */
+const LIGHT = {
+  bg: '#F8FAFC', // light grey background
+  bgElevated: '#FFFFFF',
+  surface: '#F1F5F9', // soft grey cards
+  surfaceAlt: '#E2E8F0',
+  surfacePressed: '#E2E8F0',
+  border: '#E2E8F0',
+  borderStrong: '#CBD5E1',
+  text: '#0F172A', // dark navy
+  textSecondary: '#64748B', // slate grey
+  textMuted: '#64748B',
+  primary: '#2563EB', // professional blue
+  primaryBright: '#2563EB',
+  primaryDeep: '#1D4ED8',
+  primarySoft: '#EFF6FF', // pale blue (upload areas, selected states)
+  primaryBorder: 'rgba(37,99,235,0.30)',
+  onPrimary: '#FFFFFF', // text and icons on blue
+  success: '#16A34A',
+  successSoft: 'rgba(22,163,74,0.10)',
+  danger: '#DC2626',
+  dangerSoft: 'rgba(220,38,38,0.08)',
+  warning: '#B45309',
+  warningSoft: 'rgba(217,119,6,0.12)',
+  info: '#2563EB',
+  overlay: 'rgba(15,23,42,0.55)',
 };
 
-export const colors = DARK;
+export const colors = LIGHT;
 
 export const gradients = {
-  primary: ['#34D399', '#059669'] as const,
-  hero: ['#0E1A2E', '#070B14'] as const,
-  card: ['#111C30', '#0B1322'] as const,
-  danger: ['#F87171', '#DC2626'] as const,
+  primary: ['#2563EB', '#1D4ED8'] as const,
+  hero: ['#EFF6FF', '#F8FAFC'] as const,
+  card: ['#FFFFFF', '#F1F5F9'] as const,
+  danger: ['#EF4444', '#DC2626'] as const,
 };
 
 export const radius = { sm: 10, md: 14, lg: 20, xl: 28, pill: 999 };
@@ -59,7 +66,7 @@ export const type = {
 };
 
 export const shadow = Platform.select({
-  ios: { shadowColor: '#000', shadowOpacity: 0.35, shadowRadius: 16, shadowOffset: { width: 0, height: 8 } },
-  android: { elevation: 6 },
+  ios: { shadowColor: '#0F172A', shadowOpacity: 0.12, shadowRadius: 16, shadowOffset: { width: 0, height: 8 } },
+  android: { elevation: 3 },
   default: {},
 });

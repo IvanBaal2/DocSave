@@ -85,15 +85,15 @@ export default function Dashboard() {
           >
             <LinearGradient colors={gradients.primary} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
             <View style={styles.heroIcon}>
-              <Ionicons name="add" size={30} color="#03140D" />
+              <Ionicons name="add" size={30} color={colors.onPrimary} />
             </View>
             <View style={{ flex: 1, marginStart: spacing.lg }}>
-              <Text style={[type.h1, { color: '#03140D', fontSize: 21 }]}>{t('Add Document')}</Text>
-              <Text style={{ color: '#063D2B', fontSize: 13, marginTop: 2, lineHeight: 18 }}>
+              <Text style={[type.h1, { color: colors.onPrimary, fontSize: 21 }]}>{t('Add Document')}</Text>
+              <Text style={{ color: '#DBEAFE', fontSize: 13, marginTop: 2, lineHeight: 18 }}>
                 {t('Scan a passport, ID or ticket. Read automatically and encrypted on this device.')}
               </Text>
             </View>
-            <Ionicons name="scan" size={26} color="#03140D" />
+            <Ionicons name="scan" size={26} color={colors.onPrimary} />
           </Pressable>
         </FadeIn>
 

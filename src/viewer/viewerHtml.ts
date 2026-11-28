@@ -22,13 +22,13 @@ export const VIEWER_CSP = [
 ].join('; ');
 
 const BASE_STYLE = `
-  html,body{margin:0;padding:0;background:#05080F;color:#EAF0FA;
+  html,body{margin:0;padding:0;background:#F1F5F9;color:#0F172A;
     font-family:-apple-system,system-ui,Roboto,sans-serif;-webkit-user-select:none;user-select:none;
     -webkit-touch-callout:none}
   .wrap{padding:12px;display:flex;flex-direction:column;align-items:center;gap:12px}
-  img,canvas{max-width:100%;height:auto;border-radius:10px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+  img,canvas{max-width:100%;height:auto;border-radius:10px;background:#fff;box-shadow:0 4px 16px rgba(15,23,42,.12)}
   pre{white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.5;padding:16px;margin:0}
-  .msg{color:#9AA8C2;font-size:14px;padding:40px 16px;text-align:center}
+  .msg{color:#64748B;font-size:14px;padding:40px 16px;text-align:center}
 `;
 
 function shell(body: string, scripts = ''): string {

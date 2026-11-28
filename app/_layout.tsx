@@ -16,6 +16,12 @@ import { VaultProvider, useVault } from '../src/vault/VaultContext';
 installGlobalErrorHandler();
 // Keep the native launch screen until the vault state is known (no second loading screen).
 SplashScreen.preventAutoHideAsync().catch(() => {});
+// A quick fade instead of the default 400 ms, so the app appears sooner.
+try {
+  SplashScreen.setOptions({ duration: 150, fade: true });
+} catch {
+  // older native module: keep the default
+}
 
 /** expo-router renders this instead of crashing when a screen throws. */
 export function ErrorBoundary({ error, retry }: { error: Error; retry: () => Promise<void> }) {

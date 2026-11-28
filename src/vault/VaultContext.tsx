@@ -8,6 +8,7 @@ import { TamperError, setPbkdf2Provider, setRandomSource, wipe, type WrappedKey 
 import { sniffMime } from '../security/importers';
 import { cancelAllReminders, rescheduleReminders } from '../notifications/scheduler';
 import { purgeTempFiles } from '../security/secureTemp';
+import { readPrefs, writePrefs } from '../prefs';
 import * as Keys from './keyManager';
 import * as Store from './storage';
 import {
@@ -101,8 +102,23 @@ const AUTH_GRACE_MS = 60_000;
 const MAX_IN_APP_PIN_FAILURES = 5;
 
 export function VaultProvider({ children }: { children: React.ReactNode }) {
-  const [status, setStatus] = useState<VaultStatus>('loading');
-  const [meta, setMeta] = useState<VaultMeta | null>(null);
+  // First screen without waiting for the secure key store: a vault-id file and a
+  // matching non-secret hint mean "locked"; no vault-id file means first setup.
+  const [boot] = useState(() => {
+    try {
+      const storedId = Store.readVaultId();
+      if (!storedId) return { status: 'uninitialized' as VaultStatus, meta: null };
+      const hint = readPrefs().vault;
+      if (hint?.vaultId === storedId) {
+        return { status: 'locked' as VaultStatus, meta: { version: 1 as const, createdAt: 0, ...hint } };
+      }
+    } catch {
+      // fall back to the normal start-up read
+    }
+    return { status: 'loading' as VaultStatus, meta: null };
+  });
+  const [status, setStatus] = useState<VaultStatus>(boot.status);
+  const [meta, setMeta] = useState<VaultMeta | null>(boot.meta);
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [index, setIndex] = useState<VaultIndex>(Store.emptyIndex());
   const [integrity, setIntegrity] = useState<IntegrityReport>({ compromised: false, emulator: false, reasons: [] });
@@ -136,6 +152,14 @@ export function VaultProvider({ children }: { children: React.ReactNode }) {
   settingsRef.current = settings;
   metaRef.current = meta;
   statusRef.current = status;
+
+  // Keep the start-up hint in step with the real vault (cleared when the vault is destroyed).
+  useEffect(() => {
+    if (status === 'loading') return;
+    writePrefs({
+      vault: meta ? { vaultId: meta.vaultId, unlockMode: meta.unlockMode, pinLength: meta.pinLength, bioBinding: meta.bioBinding } : undefined,
+    });
+  }, [meta, status]);
 
   // ── Boot ───────────────────────────────────────────────────────────────────
   useEffect(() => {

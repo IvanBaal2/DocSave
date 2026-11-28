@@ -1,12 +1,19 @@
 /**
- * Display preferences (language). They are NOT secret and are
+ * Display preferences (language) and a start-up hint about the vault. They are
+ * NOT secret and are
  * needed before the vault is unlocked (lock screen, setup), so they live in a
  * small JSON file in the app's private storage, read synchronously at start-up.
  * Nothing about documents is ever written here.
  */
 import { File, Paths } from 'expo-file-system';
 
-export type Prefs = { language?: string };
+/**
+ * Non-secret summary of the vault, used only to show the right first screen
+ * instantly (no keys, no documents). The real values are always read from the
+ * secure key store right after, and unlocking never relies on this.
+ */
+export type VaultHint = { vaultId: string; unlockMode: 'pin' | 'pin_or_bio' | 'pin_and_bio'; pinLength: number; bioBinding?: 'hardware' | 'device-check' };
+export type Prefs = { language?: string; vault?: VaultHint };
 
 let cache: Prefs | null = null;
 
